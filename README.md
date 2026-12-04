@@ -4,7 +4,7 @@ CPU, memory and disk stats for OpenCode Desktop, with live readings in the sessi
 
 ![Server Stats dashboard showing CPU and memory graphs, disk space and active projects in OpenCode Desktop](docs/screenshot.jpg)
 
-Requires OpenCode Desktop 2.2.0 or newer. The GUI API is experimental. Tested on macOS; Linux and Windows still need live testing.
+The npm version targets OpenCode Desktop 2.2.0 or newer. The [Rune version](#opencode-rune) uses Rune’s JavaScript plugin API. Server measurements have been tested on macOS; Linux and Windows still need live testing.
 
 ## What it shows
 
@@ -16,6 +16,20 @@ Requires OpenCode Desktop 2.2.0 or newer. The GUI API is experimental. Tested on
 History stays on each server through OpenCode's plugin storage. Retention defaults to 7 days. There is no external telemetry, and the plugin does not read prompts or message contents.
 
 ## Install
+
+### OpenCode Rune
+
+Install the npm plugin on each OpenCode server you want to monitor using the command below. Rune reads the same server-side measurements and saved history through that plugin.
+
+Rune requires a build with the JavaScript plugin API (contract 1.15). Download `opencode-server-stats-rune.zip` from the [latest release](https://github.com/dbpolito/opencode-server-stats/releases/latest), extract the `opencode-server-stats` folder into Rune’s plugins directory, then open Rune normally and enable **Server Stats** when prompted.
+
+| Platform | Rune plugins directory |
+| --- | --- |
+| macOS | `~/Library/Application Support/rune-opencode/plugins/` |
+| Windows | `%APPDATA%\rune-opencode\plugins\` |
+| Linux | `${XDG_DATA_HOME:-$HOME/.local/share}/rune-opencode/plugins/` |
+
+### OpenCode server and Electron Desktop
 
 Run:
 

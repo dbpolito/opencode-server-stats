@@ -1,0 +1,8 @@
+id = "opencode-server-stats"
+name = "Server Stats"
+version = "0.2.0"
+contract = "1.15"
+description = "Live server health, resource history, and active projects"
+
+[[stores]]
+name = "display"
