@@ -5,16 +5,15 @@ Use Bun to install dependencies and run the checks:
 ```sh
 bun install
 bun run check
-bun run dev
 ```
 
 `bun run check` runs TypeScript checking, the tests and the production GUI build. Tests cover OS measurements, formatting, project grouping and history storage, including retention and write failures.
 
-`bun run dev` rebuilds the GUI as you edit. Desktop reloads local GUI builds automatically. These commands do not change your OpenCode configuration.
+OpenCode Dev loads the Rune UI directly from `rune/opencode-server-stats/plugin.toml`. The Vite build checks the legacy Electron UI.
 
 ## Load locally
 
-Build the plugin with `bun run build` (or use the watch command above). Add the checkout directory to `plugins` in your global OpenCode configuration, keeping existing entries:
+Add the checkout directory to `plugins` in your global OpenCode configuration, keeping existing entries:
 
 ```jsonc
 {
@@ -26,21 +25,11 @@ Replace the example path with your checkout's absolute path. Global configuratio
 
 Open a session and run `/server-stats`, click the CPU/memory readings in the header, or select **Server Stats** in the side panel's **+** menu. The command palette also has **Server Stats: Open dashboard**.
 
-### Rune
-
-The Rune UI lives in `rune/opencode-server-stats/` and loads directly from source. Keep the npm server plugin configured as above. Launch a Rune build supporting contract 1.15 with:
-
-```sh
-opencode-desktop --plugin-dir "$PWD/rune/opencode-server-stats" --plugin-hot
-```
-
-On macOS the executable is inside **OpenCode (Rune).app** at `Contents/MacOS/opencode-desktop`. Add `--plugin-index` to check that the panel, header slot, command, and settings page load.
-
 ## Before sending changes
 
 Run `bun run check`. For platform-specific measurement changes, test on the affected OS when possible and note any platforms you could not test.
 
-The plugin targets OpenCode 2.2.0 or newer. Its Desktop API is experimental, so keep `@opencode/plugin` compatible with the release you test.
+The collector uses `@opencode/plugin` 2.2.0. Test the dashboard with an OpenCode Dev build that supports Rune plugins from npm.
 
 ## Releasing
 

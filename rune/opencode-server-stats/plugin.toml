@@ -1,6 +1,6 @@
 id = "opencode-server-stats"
 name = "Server Stats"
-version = "0.2.2"
+version = "0.3.0"
 contract = "1.15"
 capabilities = ["server-write"]
 description = "Live server health, resource history, and active projects"
